@@ -11,6 +11,6 @@ MicroPython v1.28 landed on April 6, 2026. Highlights:
 - The `weakref` module with `weakref.ref` and `weakref.finalize` classes
 - 11 new boards across esp32, mimxrt, rp2, and stm32
 
-We've put together an [interactive release notes page](/micropython-v1.28/) that runs real MicroPython in your browser via [PyScript](https://pyscript.net/). Try editing and executing the t-string and weakref examples live.
+We've put together an [interactive What's New page](/whatsnew/v1.28/) that runs real MicroPython in your browser via [PyScript](https://pyscript.net/). Try editing and executing the t-string and weakref examples live.
 
 For the full list of changes, see the [v1.28.0 release on GitHub](https://github.com/micropython/micropython/releases/tag/v1.28.0).

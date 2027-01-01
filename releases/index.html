@@ -1,5 +1,5 @@
 ---
-title: MicroPython Release Notes
+title: MicroPython What's New
 permalink: /releases/
 ---
 <!DOCTYPE html>
@@ -7,7 +7,7 @@ permalink: /releases/
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MicroPython Interactive Release Notes</title>
+<title>MicroPython What's New</title>
 <link rel="stylesheet" href="{{ '/assets/css/release-notes.css' | relative_url }}">
 <style>
 /* Releases-index-specific overrides: no sidebar, wider main */
@@ -120,7 +120,7 @@ permalink: /releases/
 }
 .narrative-arc {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 4px;
   position: relative;
 }
@@ -435,7 +435,7 @@ permalink: /releases/
 /* ===== Section 3: MCU family adoption ===== */
 .evol-mcu-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 8px;
   margin-top: 24px;
 }
@@ -514,7 +514,8 @@ permalink: /releases/
   border-color: var(--accent);
   color: var(--accent);
 }
-.evol-mcu-chip.vendor-alif {
+.evol-mcu-chip.vendor-alif,
+.evol-mcu-chip.vendor-infineon {
   background: rgba(188, 140, 255, 0.12);
   border-color: var(--accent-purple);
   color: var(--accent-purple);
@@ -695,6 +696,8 @@ permalink: /releases/
 
 /* ===== Mobile responsive overrides for new sections ===== */
 @media (max-width: 768px) {
+  .evol-timeline { overflow-x: auto; }
+  .evol-tl-track, .evol-tl-cadence { min-width: 680px; }
   .evol-growth { grid-template-columns: 1fr; }
   .evol-mcu-grid { grid-template-columns: 1fr; }
   .evol-cs-svg { height: 240px; }
@@ -711,22 +714,23 @@ permalink: /releases/
 
   <section class="hero" id="hero">
     <div class="hero-badge">Interactive editions</div>
-    <h1>MicroPython <span>Release Notes</span></h1>
+    <h1>MicroPython <span>What's New</span></h1>
     <p class="hero-tagline">
       Browser-runnable, demo-driven walkthroughs of recent MicroPython releases &mdash;
       built and maintained by the
       <a href="https://melbournemicropythonmeetup.github.io/">Melbourne MicroPython Meetup</a>.
     </p>
-    <p class="hero-date">Currently covering v1.24 &ndash; v1.28</p>
+    <p class="hero-date">Currently covering v1.24 &ndash; v1.29</p>
   </section>
 
   <!-- ===== Release Timeline ===== -->
   <section class="narrative-section evol-timeline-section">
     <h2>Release timeline</h2>
     <p>
-      Five releases over 18 months, each spaced roughly four months apart. The
+      Six releases from October 2024 to August 2026, roughly four months apart. The
       gaps below are <em>actually proportional</em> to the time between releases
-      &mdash; hover any dot for the headline + stats; click to read the notes.
+      &mdash; hover or focus any dot for the headline + stats; click to read the notes.
+      On smaller screens, scroll the timeline horizontally.
     </p>
     <div class="evol-timeline">
       <div class="evol-tl-track" id="evol-tl-track">
@@ -741,16 +745,27 @@ permalink: /releases/
   </section>
 
   <div class="stub-banner">
-    <strong>All five pages live.</strong>
-    Interactive editions of the last five MicroPython releases (v1.24 through
-    v1.28) are now ready. Browse by release card below, or use the per-port
+    <strong>All six pages live.</strong>
+    Interactive editions of six MicroPython releases (v1.24 through
+    v1.29) are now ready. Browse by release card below, or use the per-port
     chart further down to find changes for your specific target.
   </div>
 
   <!-- Release cards -->
   <div class="release-card-grid">
+    <a class="release-card live" href="{{ '/whatsnew/v1.29/' | relative_url }}">
+      <span class="release-card-stamp live">Live</span>
+      <div class="release-card-version">v1.29</div>
+      <div class="release-card-date">August 24, 2026</div>
+      <div class="release-card-tagline">
+        New PSOC Edge port, CAN on alif and mimxrt,
+        <code>machine.mem_backup()</code>, and manifest <code>c_module()</code>.
+      </div>
+      <div class="release-card-cta">Read the interactive notes &rarr;</div>
+    </a>
 
-    <a class="release-card live" href="{{ '/micropython-v1.28/' | relative_url }}">
+
+    <a class="release-card live" href="{{ '/whatsnew/v1.28/' | relative_url }}">
       <span class="release-card-stamp live">Live</span>
       <div class="release-card-version">v1.28</div>
       <div class="release-card-date">April 6, 2026</div>
@@ -761,7 +776,7 @@ permalink: /releases/
       <div class="release-card-cta">Read the interactive notes &rarr;</div>
     </a>
 
-    <a class="release-card live" href="{{ '/micropython-v1.27/' | relative_url }}">
+    <a class="release-card live" href="{{ '/whatsnew/v1.27/' | relative_url }}">
       <span class="release-card-stamp live">Live</span>
       <div class="release-card-version">v1.27</div>
       <div class="release-card-date">December 10, 2025</div>
@@ -772,7 +787,7 @@ permalink: /releases/
       <div class="release-card-cta">Read the interactive notes &rarr;</div>
     </a>
 
-    <a class="release-card live" href="{{ '/micropython-v1.26/' | relative_url }}">
+    <a class="release-card live" href="{{ '/whatsnew/v1.26/' | relative_url }}">
       <span class="release-card-stamp live">Live</span>
       <div class="release-card-version">v1.26</div>
       <div class="release-card-date">August 9, 2025</div>
@@ -783,7 +798,7 @@ permalink: /releases/
       <div class="release-card-cta">Read the interactive notes &rarr;</div>
     </a>
 
-    <a class="release-card live" href="{{ '/micropython-v1.25/' | relative_url }}">
+    <a class="release-card live" href="{{ '/whatsnew/v1.25/' | relative_url }}">
       <span class="release-card-stamp live">Live</span>
       <div class="release-card-version">v1.25</div>
       <div class="release-card-date">April 16, 2025</div>
@@ -794,7 +809,7 @@ permalink: /releases/
       <div class="release-card-cta">Read the interactive notes &rarr;</div>
     </a>
 
-    <a class="release-card live" href="{{ '/micropython-v1.24/' | relative_url }}">
+    <a class="release-card live" href="{{ '/whatsnew/v1.24/' | relative_url }}">
       <span class="release-card-stamp live">Live</span>
       <div class="release-card-version">v1.24</div>
       <div class="release-card-date">October 26, 2024</div>
@@ -813,6 +828,10 @@ permalink: /releases/
     <p>
       Two compact charts &mdash; new boards landing per release, and the contributor
       headcount on each one. Hover any bar to reveal the breakdown behind the number.
+      v1.29 counts come from the
+      <a href="https://github.com/micropython/micropython/releases/tag/v1.29.0">final release notes</a>:
+      13 boards, 75 named core contributors (excluding the separate micropython-lib
+      acknowledgements), and 18 timezones.
     </p>
     <div class="evol-growth" id="evol-growth">
       <div class="evol-growth-chart">
@@ -823,7 +842,7 @@ permalink: /releases/
           <span class="gv-ann-empty">Hover a bar to see which ports gained boards.</span>
         </div>
         <p class="evol-growth-cumul">
-          Total: <strong id="evol-growth-boards-total">&hellip;</strong> new boards across the five releases.
+          Total: <strong id="evol-growth-boards-total">&hellip;</strong> new boards across the six releases.
         </p>
       </div>
       <div class="evol-growth-chart">
@@ -873,10 +892,11 @@ permalink: /releases/
         <div class="tier-node-target">Espressif ESP32 family</div>
         <div class="tier-node-tag">Tier 1</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.24/#newmcus' | relative_url }}">v1.24</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#highlights' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#espnew' | relative_url }}">v1.27</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.28/' | relative_url }}">v1.28</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.24/#newmcus' | relative_url }}">v1.24</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#highlights' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#espnew' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.28/' | relative_url }}">v1.28</a>
         </div>
       </div>
 
@@ -885,9 +905,10 @@ permalink: /releases/
         <div class="tier-node-target">NXP i.MX RT</div>
         <div class="tier-node-tag">Tier 1</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.25/#highlights' | relative_url }}">v1.25</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#i2ctarget' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#highlights' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.25/#highlights' | relative_url }}">v1.25</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#i2ctarget' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#highlights' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -896,10 +917,11 @@ permalink: /releases/
         <div class="tier-node-target">Raspberry Pi RP2040 / RP2350</div>
         <div class="tier-node-tag">Tier 1</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.24/#newmcus' | relative_url }}">v1.24</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.25/#asm' | relative_url }}">v1.25</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#highlights' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#highlights' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.24/#newmcus' | relative_url }}">v1.24</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.25/#asm' | relative_url }}">v1.25</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#highlights' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#highlights' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -908,9 +930,10 @@ permalink: /releases/
         <div class="tier-node-target">Microchip SAMD21 / SAMD51</div>
         <div class="tier-node-tag">Tier 1</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.25/' | relative_url }}">v1.25</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#i2ctarget' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.25/' | relative_url }}">v1.25</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#i2ctarget' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -919,11 +942,12 @@ permalink: /releases/
         <div class="tier-node-target">ST STM32 (F0/F4/F7/G0/G4/H5/H7/L0/L1/L4/N6/U5/WB/WL)</div>
         <div class="tier-node-tag">Tier 1</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.24/#highlights' | relative_url }}">v1.24</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.25/#romfs' | relative_url }}">v1.25</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#n6c2' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#stm32u5' | relative_url }}">v1.27</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.28/#pwm' | relative_url }}">v1.28</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.24/#highlights' | relative_url }}">v1.24</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.25/#romfs' | relative_url }}">v1.25</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#n6c2' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#stm32u5' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.28/#pwm' | relative_url }}">v1.28</a>
         </div>
       </div>
 
@@ -932,7 +956,8 @@ permalink: /releases/
         <div class="tier-node-target">Linux, BSD, macOS, WSL</div>
         <div class="tier-node-tag">Tier 1</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#repl' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#repl' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -941,7 +966,7 @@ permalink: /releases/
         <div class="tier-node-target">Microsoft Windows</div>
         <div class="tier-node-tag">Tier 1</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#repl' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#repl' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -951,10 +976,11 @@ permalink: /releases/
         <div class="tier-node-target">Alif Ensemble (E3, E7) &mdash; new in v1.25</div>
         <div class="tier-node-tag">Tier 2</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.25/#alif' | relative_url }}">v1.25</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#highlights' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#highlights' | relative_url }}">v1.27</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.28/#pwm' | relative_url }}">v1.28</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.25/#alif' | relative_url }}">v1.25</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#highlights' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#highlights' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.28/#pwm' | relative_url }}">v1.28</a>
         </div>
       </div>
 
@@ -972,8 +998,9 @@ permalink: /releases/
         <div class="tier-node-target">Nordic nRF51 / nRF52</div>
         <div class="tier-node-tag">Tier 2</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#highlights' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#highlights' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#highlights' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#highlights' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -982,9 +1009,9 @@ permalink: /releases/
         <div class="tier-node-target">Renesas RA family</div>
         <div class="tier-node-tag">Tier 2</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.25/#dtls' | relative_url }}">v1.25</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#floats' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.25/#dtls' | relative_url }}">v1.25</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#floats' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -993,9 +1020,10 @@ permalink: /releases/
         <div class="tier-node-target">Browsers and Node.js (PyScript runs here!)</div>
         <div class="tier-node-tag">Tier 2</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.24/#language' | relative_url }}">v1.24</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#highlights' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.28/' | relative_url }}">v1.28</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.24/#language' | relative_url }}">v1.24</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#highlights' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.28/' | relative_url }}">v1.28</a>
         </div>
       </div>
 
@@ -1004,10 +1032,20 @@ permalink: /releases/
         <div class="tier-node-target">Zephyr RTOS</div>
         <div class="tier-node-tag">Tier 2</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.24/#highlights' | relative_url }}">v1.24</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.25/#highlights' | relative_url }}">v1.25</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#highlights' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#highlights' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.24/#highlights' | relative_url }}">v1.24</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.25/#highlights' | relative_url }}">v1.25</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#highlights' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#highlights' | relative_url }}">v1.27</a>
+        </div>
+      </div>
+
+      <div class="tier-node tier-2" data-tier="2" data-port="psoc-edge">
+        <div class="tier-node-name">psoc-edge</div>
+        <div class="tier-node-target">Infineon PSOC Edge &mdash; new in v1.29</div>
+        <div class="tier-node-tag">Tier 2</div>
+        <div class="tier-node-releases">
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
         </div>
       </div>
 
@@ -1017,8 +1055,8 @@ permalink: /releases/
         <div class="tier-node-target">TI CC3200</div>
         <div class="tier-node-tag">Tier 3</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -1027,9 +1065,9 @@ permalink: /releases/
         <div class="tier-node-target">Espressif ESP8266</div>
         <div class="tier-node-tag">Tier 3</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.25/#romfs' | relative_url }}">v1.25</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#timers' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.25/#romfs' | relative_url }}">v1.25</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#timers' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -1044,7 +1082,7 @@ permalink: /releases/
 
       <div class="tier-node tier-3" data-tier="3" data-port="powerpc">
         <div class="tier-node-name">powerpc</div>
-        <div class="tier-node-target">IBM PowerPC (incl. Microwatt)</div>
+        <div class="tier-node-target">IBM PowerPC (incl. Microwatt) &mdash; merged into qemu in v1.29</div>
         <div class="tier-node-tag">Tier 3</div>
         <div class="tier-node-releases">
           <span class="tier-release-chip unbuilt" title="No notable per-port changes">&middot;</span>
@@ -1057,8 +1095,8 @@ permalink: /releases/
         <div class="tier-node-target">Minimum config &mdash; tracks core size</div>
         <div class="tier-node-tag">Tier M</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.26/#numbers' | relative_url }}">v1.26</a>
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#numbers' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.26/#numbers' | relative_url }}">v1.26</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#numbers' | relative_url }}">v1.27</a>
         </div>
       </div>
 
@@ -1067,23 +1105,25 @@ permalink: /releases/
         <div class="tier-node-target">Reference for new ports</div>
         <div class="tier-node-tag">Tier M</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#numbers' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#numbers' | relative_url }}">v1.27</a>
         </div>
       </div>
 
       <div class="tier-node tier-M" data-tier="M" data-port="qemu">
         <div class="tier-node-name">qemu</div>
-        <div class="tier-node-target">Cortex-A/M, RISC-V 32 &amp; 64 emulation</div>
+        <div class="tier-node-target">Cortex-A/M, RISC-V 32 &amp; 64, PowerPC 64 emulation</div>
         <div class="tier-node-tag">Tier M</div>
         <div class="tier-node-releases">
-          <a class="tier-release-chip" href="{{ '/micropython-v1.27/#highlights' | relative_url }}">v1.27</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.29/' | relative_url }}">v1.29</a>
+          <a class="tier-release-chip" href="{{ '/whatsnew/v1.27/#highlights' | relative_url }}">v1.27</a>
         </div>
       </div>
     </div>
 
     <p class="tier-note">
       <code>esp32</code> has ongoing financial support from Espressif (<code>*</code>).
-      Greyed-out chips link to release pages that haven't been written yet.
+      Greyed-out dots indicate no notable per-port changes in the editions listed.
+      The historical <code>powerpc</code> port was merged into <code>qemu</code> in v1.29.
       Full tier definitions are in the
       <a href="https://docs.micropython.org/en/latest/develop/support_tiers.html" target="_blank">MicroPython support tiers documentation</a>.
     </p>
@@ -1093,16 +1133,16 @@ permalink: /releases/
   <section class="narrative-section">
     <h2>MCU family adoption</h2>
     <p>
-      Ten new MCU families landed across these five releases &mdash; arguably the
+      New MCU families and notable boards landed across these six releases &mdash; arguably the
       strongest "evolution" story of the period. Each chip is colour-coded by
       vendor; hover for capabilities, click to jump to the relevant release page.
     </p>
     <div class="evol-mcu-grid" id="evol-mcu-grid">
-      <!-- 5 columns generated by JS -->
+      <!-- Release columns generated by JS -->
     </div>
     <div class="evol-mcu-tooltip" id="evol-mcu-tooltip" role="tooltip"></div>
     <p class="evol-mcu-cumul">
-      <strong id="evol-mcu-total">&hellip;</strong> new MCU families across 18 months.
+      <strong id="evol-mcu-total">&hellip;</strong> MCU-family and board additions from October 2024 to August 2026.
     </p>
   </section>
 
@@ -1113,14 +1153,16 @@ permalink: /releases/
       Cumulative firmware-size delta vs the v1.23 baseline, kilobytes, for the four
       ports that moved most. The esp32 line tells a great story: ESP-IDF was
       cleaned up in v1.24 and dropped 53&nbsp;kB, then steadily climbed back as new
-      features landed. Hover a port chip to isolate its line; hover a data point
+      features landed. Each point follows the representative build in that release's
+      firmware-size table; v1.29 uses ESP32_GENERIC, RPI_PICO, PYBV10 and TEENSY40.
+      Hover a port chip to isolate its line; hover a data point
       for exact bytes and the reason given in the release tag.
     </p>
     <div class="evol-cs">
       <div class="evol-cs-legend" id="evol-cs-legend"><!-- chips generated by JS --></div>
       <div class="evol-cs-svg-wrap">
         <svg class="evol-cs-svg" id="evol-cs-svg" viewBox="0 0 800 320" preserveAspectRatio="none"
-             aria-label="Cumulative firmware code-size delta per port across MicroPython v1.24 through v1.28">
+             aria-label="Cumulative firmware code-size delta per port across MicroPython v1.24 through v1.29">
           <!-- axes, gridlines, lines, points, annotations generated by JS -->
         </svg>
       </div>
@@ -1132,7 +1174,7 @@ permalink: /releases/
   <section class="narrative-section">
     <h2>The <code>machine.*</code> standardisation arc</h2>
     <p>
-      The strongest cross-release storyline of the last five releases is the steady
+      The strongest cross-release storyline of these six releases is the steady
       push to standardise <code>machine</code>-module APIs across every port
       &mdash; so portable code really does run unchanged.
     </p>
@@ -1176,9 +1218,19 @@ permalink: /releases/
         <div class="narrative-step-version">v1.28</div>
         <span class="narrative-step-dot"></span>
         <div class="narrative-step-content">
-          <strong>PWM &amp; CAN everywhere</strong>
-          <code>machine.PWM</code> on every Tier 1 &amp; 2 port, standardised
-          <code>machine.CAN</code> API across STM32 and friends.
+          <strong>PWM &amp; standardised CAN</strong>
+          <code>machine.PWM</code> on every Tier 1 &amp; 2 port at this release,
+          with the new <code>machine.CAN</code> API implemented on stm32.
+        </div>
+      </div>
+      <div class="narrative-step">
+        <div class="narrative-step-version">v1.29</div>
+        <span class="narrative-step-dot"></span>
+        <div class="narrative-step-content">
+          <strong>CAN &amp; backup memory</strong>
+          <code>machine.CAN</code> reaches alif and mimxrt;
+          <code>machine.mem_backup()</code> provides consistent access to backup
+          memory on seven ports.
         </div>
       </div>
     </div>
@@ -1196,7 +1248,8 @@ permalink: /releases/
           v1.24 ships the RV32 native emitter. v1.25 adds the
           <code>asm_rv32</code> inline assembler. v1.26 optimises emitter output
           across all archs including RV32. v1.27 adds Zba opcodes and an RV64 qemu
-          target. v1.28 picks up the Zcmp extension.
+          target. v1.28 picks up the Zcmp extension; v1.29 adds Zcmp inline
+          assembler opcodes and improves register allocation.
         </p>
       </div>
 
@@ -1204,7 +1257,7 @@ permalink: /releases/
         <h3>The ESP-IDF treadmill</h3>
         <p>
           v1.24 &rarr; IDF 5.2.2, v1.25 &rarr; 5.3/5.4, v1.26 &rarr; 5.4.2,
-          v1.27 &rarr; 5.5.1. Each bump moves esp32 firmware size noticeably and
+          v1.27 &rarr; 5.5.1, v1.29 &rarr; 5.5.2. Each bump moves esp32 firmware size noticeably and
           unlocks new chips.
         </p>
       </div>
@@ -1259,7 +1312,8 @@ permalink: /releases/
         <p>
           Common CDC code unified across esp32-S2/S3, mimxrt, renesas-ra, rp2 and
           samd in v1.24. ESP32 native USB stabilises through v1.26.1. stm32 starts
-          adopting TinyUSB optionally in v1.27.
+          adopting TinyUSB optionally in v1.27, with High-Speed USB support added
+          in v1.29. v1.29 also adds opt-in USB NCM networking for custom builds.
         </p>
       </div>
 
@@ -1360,17 +1414,28 @@ const RELEASES = [
     codeSize: { esp32: 844, rp2: 356, stm32: 7028, mimxrt: 10072 },
     codeSizeReason: { esp32: 'Detailed TLS error strings, fixes', rp2: 'pico_rand RNG, pin struct changes', stm32: 'New machine.PWM and machine.CAN', mimxrt: 'VfsRom, t-strings, Counter/Encoder' },
   },
+  {
+    v: '1.29',
+    date: '2026-08-24',
+    dateLabel: 'Aug 24, 2026',
+    tagline: 'New PSOC Edge port, CAN on alif and mimxrt, machine.mem_backup(), manifest c_module(), and Unicode improvements.',
+    boards: 13, contributors: 75, timezones: 18,
+    boardsByPort: { esp32: 7, 'psoc-edge': 1, rp2: 2, stm32: 3 },
+    newMcus: [
+      { name: 'PSOC Edge', vendor: 'infineon', port: 'psoc-edge', note: 'New bare-metal port; KIT_PSE84_AI is the first supported board' },
+      { name: 'ESP32-H2', vendor: 'espressif', port: 'esp32', note: 'New chip support with ESP32_GENERIC_H2 and M5STACK_NANOH2 boards' },
+    ],
+    codeSize: { esp32: 28328, rp2: 5136, stm32: 2200, mimxrt: 8120 },
+    codeSizeReason: { esp32: 'ESP32_GENERIC: Unicode, backup memory, TLS-PSK/PEM and mbedTLS 3.6.6 among release-wide additions', rp2: 'RPI_PICO: Unicode, backup memory and other core additions; Pico 2 W is a separate +30,416 B build', stm32: 'PYBV10: backup memory, TimerChannel pulse-width methods and other core additions', mimxrt: 'TEENSY40: machine.CAN, backup memory and other core additions' },
+  },
 ];
 
-const BASE_URL = (function () {
-  // Derive baseurl from the script's location-aware Liquid output (the page already uses relative_url filters).
-  // Fallback: empty string.
-  return '';
-}());
+const BASE_URL = {{ '' | relative_url | jsonify }};
 
 function releasePath(v, anchor) {
   const a = anchor ? '#' + anchor : '';
-  return BASE_URL + '/micropython-v' + v + '/' + a;
+  const path = '/whatsnew/v' + v + '/';
+  return BASE_URL.replace(/\/$/, '') + path + a;
 }
 
 /* ============================================================
@@ -1434,7 +1499,7 @@ function initReleaseTimeline() {
     const dotRect = dot.getBoundingClientRect();
     const opStyle = getComputedStyle(op);
     const opBorder = parseFloat(opStyle.borderLeftWidth) || 0;
-    const left = dotRect.left + dotRect.width / 2 - opRect.left - opBorder;
+    const left = dotRect.left + dotRect.width / 2 - opRect.left - opBorder + op.scrollLeft;
     tooltip.style.left = left + 'px';
     tooltip.style.top = '110px';
     tooltip.classList.add('shown');
@@ -1594,7 +1659,7 @@ function initMcuAdoption() {
 
   // Hover tooltips
   function vendorLabel(v) {
-    return ({ espressif: 'Espressif', rpi: 'Raspberry Pi', st: 'STMicro', alif: 'Alif' })[v] || v;
+    return ({ espressif: 'Espressif', rpi: 'Raspberry Pi', st: 'STMicro', alif: 'Alif', infineon: 'Infineon' })[v] || v;
   }
   function showMcuTooltip(chip, ev) {
     tooltip.innerHTML =
