@@ -281,6 +281,43 @@ availability notes." Worth a small personal callout in the footer/numbers area, 
 Melbourne MicroPython Meetup's own site and it's a nice touch that the organiser contributed upstream to
 the release being covered.
 
+## Published runtime — tagged v1.29.0 build
+
+The self-hosted `whatsnew/v1.29/wasm/v129/micropython.min.mjs` and `micropython.wasm`
+now come from the unmodified upstream **v1.29.0** tag, commit
+`0fd6c573ea815774668bbb16b8e197c8822368b2`, not the earlier preview runtime.
+The source's `ports/webassembly/README.md` documents the build and `loadMicroPython` API.
+The `standard` variant includes Asyncify and the upstream frozen asyncio manifest;
+`lib/micropython-lib` is pinned by the tag to `ee4bb8ff139e24c42b739935fbd8ec7c4d061e02`.
+
+Reproduction (Linux, Docker, Git, Make, and Terser **5.19.2** on the host):
+
+```sh
+git clone --depth 1 --branch v1.29.0 https://github.com/micropython/micropython.git micropython-v129
+cd micropython-v129
+make -C ports/webassembly submodules
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e SOURCE_DATE_EPOCH=1798761600 \
+  -v "$PWD:/src" -w /src \
+  emscripten/emsdk:4.0.12@sha256:744fb6a68941970951bacf9d6632041a0398260492232691ef22bbf54b0585c6 \
+  make -j4 -C ports/webassembly VARIANT=standard
+terser ports/webassembly/build-standard/micropython.mjs --compress --module \
+  -o ports/webassembly/build-standard/micropython.min.mjs
+# Copy both build-standard/micropython.min.mjs and build-standard/micropython.wasm
+# together into whatsnew/v1.29/wasm/v129/ in the site checkout.
+```
+
+The generated header records tag `v1.29.0`, hash `0fd6c57`, and build date
+`2027-01-01` (a compilation date, not the August 24, 2026 release date).
+`SOURCE_DATE_EPOCH` above fixes that date for subsequent builds. Installed artifact SHA-256:
+
+- `micropython.min.mjs`: `464c52353e23091d1ef6b9ee0ebefede8f5f956e5b35adc3c11eb16b26276ddc`
+- `micropython.wasm`: `d10c6d7bab5b9829445ec5e7bf9d6eacee480e728ed24bb0d8c41dff5d90e984`
+
+No wrapper patches or page API changes are needed: upstream still exports
+`loadMicroPython({stdout, stderr, ...})`, with `runPython` on the returned interpreter.
+The v128 assets are unchanged. Runtime/browser verification is separate from this build.
+
 ---
 
 ## Open questions / things to revisit once v1.29 actually ships

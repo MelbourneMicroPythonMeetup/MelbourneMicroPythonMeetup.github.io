@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What's New in MicroPython v1.29 (Preview)</title>
+<title>What's New in MicroPython v1.29.0</title>
 <style>
 /* ===== CSS Reset & Variables ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -124,7 +124,7 @@ a:hover { text-decoration: underline; }
   text-transform: uppercase;
   letter-spacing: 1px;
 }
-.sidebar-preview-tag {
+.sidebar-release-tag {
   display: inline-block;
   font-size: 10px;
   font-weight: 700;
@@ -247,8 +247,8 @@ a:hover { text-decoration: underline; }
   color: var(--text-muted);
 }
 
-/* ===== Preview Banner ===== */
-.preview-banner {
+/* ===== Release Banner ===== */
+.release-banner {
   background: var(--bg-card);
   border: 1px solid var(--accent-orange);
   border-radius: 12px;
@@ -258,19 +258,19 @@ a:hover { text-decoration: underline; }
   align-items: flex-start;
   gap: 16px;
 }
-.preview-banner-icon {
+.release-banner-icon {
   font-size: 28px;
   flex-shrink: 0;
 }
-.preview-banner-text {
+.release-banner-text {
   font-size: 14px;
   color: var(--text-secondary);
   line-height: 1.6;
 }
-.preview-banner-text strong {
+.release-banner-text strong {
   color: var(--text-primary);
 }
-.preview-banner-text code {
+.release-banner-text code {
   background: var(--bg-tertiary);
   padding: 1px 5px;
   border-radius: 3px;
@@ -388,6 +388,12 @@ a:hover { text-decoration: underline; }
   font-family: var(--font-mono);
   color: var(--text-muted);
   margin: -16px 0 24px;
+}
+.section > .section-source {
+  margin-top: 16px;
+}
+.section p code {
+  overflow-wrap: anywhere;
 }
 .section-source a, .hl-pr-link {
   color: var(--text-muted);
@@ -546,7 +552,10 @@ pre {
   letter-spacing: 0.5px;
   font-weight: 700;
 }
-.spec-table td { color: var(--text-secondary); }
+.spec-table td {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
 .spec-table td.mono { font-family: var(--font-mono); color: var(--text-primary); }
 .spec-table tr:last-child td { border-bottom: none; }
 .spec-table .yes { color: var(--accent-green); font-weight: 600; }
@@ -609,6 +618,11 @@ pre {
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: start;
+}
+
+.can-demo-layout > div,
+.compare-pane {
+  min-width: 0;
 }
 
 .can-bus-svg {
@@ -877,6 +891,8 @@ pre {
   flex-wrap: wrap;
 }
 .board-chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 6px 12px;
   background: var(--bg-tertiary);
   border: 1px solid var(--border);
@@ -962,7 +978,7 @@ pre {
   .compare-output { grid-template-columns: 1fr; }
   .numbers-grid { grid-template-columns: 1fr; }
   .main { padding: 0 20px; }
-  .preview-banner { flex-direction: column; }
+  .release-banner { flex-direction: column; }
 }
 
 @media (max-width: 480px) {
@@ -985,7 +1001,7 @@ pre {
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-logo">MicroPython</div>
   <div class="sidebar-version">What's New in v1.29</div>
-  <div class="sidebar-preview-tag">PREVIEW &mdash; MILESTONE OPEN</div>
+  <div class="sidebar-release-tag">RELEASED AUGUST 24, 2026</div>
   <ul class="toc">
     <li><a href="#hero" data-section="hero">Overview</a></li>
     <div class="toc-divider"></div>
@@ -997,6 +1013,7 @@ pre {
     <li><a href="#mem-backup" data-section="mem-backup">machine.mem_backup()</a></li>
     <li><a href="#esp32-h2" data-section="esp32-h2">ESP32-H2</a></li>
     <li><a href="#highlights" data-section="highlights">Highlights</a></li>
+    <li><a href="#breaking" data-section="breaking">Migration Guide</a></li>
     <li><a href="#boards" data-section="boards">New Boards</a></li>
     <li><a href="#numbers" data-section="numbers">By the Numbers</a></li>
   </ul>
@@ -1007,23 +1024,22 @@ pre {
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero">
-    <div class="hero-badge">Release Preview</div>
-    <h1>MicroPython <span>v1.29</span></h1>
-    <p class="hero-tagline">A new PSOC Edge port, <code style="background:var(--bg-tertiary); padding:1px 6px; border-radius:3px; font-size:15px;">machine.CAN</code> comes to MIMXRT, and a major Unicode overhaul.</p>
-    <p class="hero-date">Expected any day now &mdash; milestone due August 3, 2026, has passed with only clean-up items left open</p>
+    <div class="hero-badge">Released August 24, 2026</div>
+    <h1>What's New in MicroPython <span>v1.29</span></h1>
+    <p class="hero-tagline">A new PSOC Edge port, <code style="background:var(--bg-tertiary); padding:1px 6px; border-radius:3px; font-size:15px;">machine.CAN</code> on alif and MIMXRT, USB networking, and improved Unicode support.</p>
+    <p class="hero-date">MicroPython v1.29.0 &mdash; August 24, 2026</p>
   </section>
 
-  <!-- Preview Banner -->
-  <div class="preview-banner">
-    <span class="preview-banner-icon">&#9888;&#65039;</span>
-    <div class="preview-banner-text">
-      <strong>This page previews an unreleased version.</strong> As of August 6, 2026, the
-      <a href="https://github.com/micropython/micropython/milestone/13" target="_blank">v1.29.0 milestone</a>
-      has 56 closed items and 22 still open, and very few of those remaining open items look likely to
-      make the cut. Everything below reflects <strong>closed, merged</strong> milestone items &mdash; those
-      are locked in &mdash; with one exception: the <a href="#usb-ncm">USB Networking (NCM)</a> section
-      covers a still-open PR that's expected to land before the tag is cut. We'll update this page once
-      the release actually ships.
+  <!-- Release Banner -->
+  <div class="release-banner">
+    <span class="release-banner-icon">&#10003;</span>
+    <div class="release-banner-text">
+      <strong>Based on the final v1.29.0 release.</strong>
+      Explore the highlights below, try the Unicode comparison with two released interpreters,
+      and review the <a href="#breaking">migration guide</a> before upgrading.
+      Hardware diagrams illustrate behaviour; they do not communicate with a connected board.
+      See the <a href="https://github.com/micropython/micropython/releases/tag/v1.29.0" target="_blank">official release notes</a>
+      for the complete change history.
     </div>
   </div>
 
@@ -1037,7 +1053,7 @@ pre {
     <a class="summary-card" href="#can" style="text-decoration:none">
       <span class="card-icon">&#128652;</span>
       <div class="card-title">machine.CAN</div>
-      <div class="card-desc">MIMXRT joins the bus</div>
+      <div class="card-desc">alif and MIMXRT join the bus</div>
     </a>
     <a class="summary-card" href="#unicode" style="text-decoration:none">
       <span class="card-icon">&#128292;</span>
@@ -1057,18 +1073,18 @@ pre {
     <a class="summary-card" href="#esp32-h2" style="text-decoration:none">
       <span class="card-icon">&#128266;</span>
       <div class="card-title">ESP32-H2</div>
-      <div class="card-desc">Wi-Fi-less BLE + 802.15.4</div>
+      <div class="card-desc">Wi-Fi-less, with BLE support</div>
     </a>
   </div>
 
   <!-- Stats Ribbon -->
   <div class="stats-ribbon">
     <div class="stat-item">
-      <span class="stat-number counter" data-target="32">0</span>
-      <span class="stat-label">Contributors (prelim.)</span>
+      <span class="stat-number counter" data-target="75">0</span>
+      <span class="stat-label">Core contributors acknowledged</span>
     </div>
     <div class="stat-item">
-      <span class="stat-number counter" data-target="8">0</span>
+      <span class="stat-number counter" data-target="13">0</span>
       <span class="stat-label">New Boards</span>
     </div>
     <div class="stat-item">
@@ -1085,8 +1101,10 @@ pre {
       <p class="section-desc">
         The first new port since <strong>alif</strong> debuted in v1.25: Infineon's PSOC&trade; Edge
         (PSE84) family, contributed by Infineon's own <code style="background:var(--bg-tertiary); padding:2px 6px; border-radius:3px; font-size:13px;">jaenrig-ifx</code>.
-        The toolchain is entirely vendor-SDK-free &mdash; just <code style="background:var(--bg-tertiary); padding:2px 6px; border-radius:3px; font-size:13px;">arm-none-eabi-gcc</code>,
-        Infineon's <code style="background:var(--bg-tertiary); padding:2px 6px; border-radius:3px; font-size:13px;">edgeprotecttools</code>, and Infineon OpenOCD.
+        This bare-metal port uses CMSIS 6 and low-level HAL submodules from Infineon's Modus Toolbox.
+        It builds with make and the standard ARM toolchain, with Infineon's
+        <code style="background:var(--bg-tertiary); padding:2px 6px; border-radius:3px; font-size:13px;">edgeprotecttools</code>
+        and OpenOCD used for the board's secure-boot and programming workflow.
       </p>
       <p class="section-source">Source: <a href="https://github.com/micropython/micropython/pull/18910" target="_blank">PR #18910</a></p>
     </div>
@@ -1142,13 +1160,14 @@ rtc = RTC()
   <section class="section" id="can">
     <div class="section-header">
       <span class="section-badge improved">Improved</span>
-      <h2>machine.CAN &mdash; MIMXRT Joins the Bus</h2>
+      <h2>machine.CAN &mdash; alif and MIMXRT Join the Bus</h2>
       <p class="section-desc">
         v1.28 introduced the standardized <code style="background:var(--bg-tertiary); padding:2px 6px; border-radius:3px; font-size:13px;">machine.CAN</code>
         API with stm32 as the only implementation, and an explicit "Node C &mdash; Coming Soon" placeholder
-        in its bus diagram. v1.29 fills that gap: <strong>MIMXRT</strong> is now a real, tested second
-        implementation, verified across MIMXRT1021, 1052, 1062 and 1176 at bit rates from 50 kbit/s to
-        1 Mbit/s in NORMAL, LOOPBACK and SILENT modes.
+        in its bus diagram. v1.29 implements the API on <strong>alif and MIMXRT</strong>, with consistent
+        behaviour across all three ports. The animation below illustrates stm32 and MIMXRT nodes;
+        alif is also supported. MIMXRT was tested across 1021, 1052, 1062 and 1176 chips at bit rates
+        from 50 kbit/s to 1 Mbit/s in NORMAL, LOOPBACK and SILENT modes.
       </p>
       <p class="section-source">Source: <a href="https://github.com/micropython/micropython/pull/19095" target="_blank">PR #19095</a></p>
     </div>
@@ -1216,23 +1235,27 @@ rtc = RTC()
             </div>
             <pre><span class="kw">from</span> machine <span class="kw">import</span> CAN
 
-<span class="cmt"># Now available on MIMXRT too</span>
-can = CAN(<span class="num">1</span>, CAN.NORMAL, baudrate=<span class="num">500_000</span>)
+<span class="cmt"># Available on stm32, alif and MIMXRT</span>
+can = CAN(<span class="num">1</span>, <span class="num">500_000</span>)
+can.set_filters(None)  <span class="cmt"># Accept all received messages</span>
 
-<span class="cmt"># Send a message</span>
-can.send(<span class="str">b'\x01\x02\x03'</span>, id=<span class="num">0x123</span>)
+<span class="cmt"># Queue a frame; None means the transmit queue could not accept it.</span>
+queued = can.send(<span class="num">0x123</span>, <span class="str">b'\x01\x02\x03'</span>)
+<span class="bi">print</span>(<span class="str">"Queued:"</span>, queued)
 
-<span class="cmt"># Receive a message</span>
+<span class="cmt"># Receive without blocking; None means no frame is available.</span>
 msg = can.recv()
-<span class="bi">print</span>(<span class="str">f"ID: </span>{msg[<span class="num">0</span>]:<span class="str">#x}, Data: </span>{msg[<span class="num">1</span>]}<span class="str">"</span>)</pre>
+<span class="kw">if</span> msg is not None:
+    can_id, data, flags, errors = msg
+    <span class="bi">print</span>(hex(can_id), data.hex(), flags, errors)</pre>
           </div>
 
           <div class="can-badges">
             <span class="badge active">bxCAN (stm32)</span>
             <span class="badge active">FD-CAN (stm32)</span>
             <span class="badge active">MIMXRT &mdash; NEW</span>
-            <span class="badge coming">esp32 &mdash; Coming Soon</span>
-            <span class="badge coming">rp2 &mdash; Coming Soon</span>
+            <span class="badge active">alif &mdash; NEW</span>
+            <span class="badge unavailable">esp32 / rp2 &mdash; not in v1.29.0</span>
           </div>
         </div>
       </div>
@@ -1261,9 +1284,9 @@ msg = can.recv()
       <p class="playground-intro" style="font-size:13px; color:var(--text-secondary); margin-bottom:16px; line-height:1.6;">
         This isn't a mockup &mdash; it's two real MicroPython interpreters, each compiled to
         WebAssembly and running independently in your browser right now: the official
-        <strong>v1.28.0</strong> release, and a <strong>v1.29 preview</strong> built from commit
-        <a href="https://github.com/micropython/micropython/commit/06bcfd5b74c6d275ae0991a19dab8704299e4e05" target="_blank"><code style="font-size:12px;">06bcfd5b7</code></a>
-        (2026-07-28, the milestone's current state). Edit the code and hit Run to see both outputs.
+        <strong>v1.28.0</strong> release and the final
+        <a href="https://github.com/micropython/micropython/tree/v1.29.0" target="_blank"><strong>v1.29.0</strong> tag</a>.
+        Edit the code and hit Run to see both outputs.
       </p>
 
       <textarea class="mpy-code-editor" id="unicode-wasm-code" rows="16">s = "café"
@@ -1297,21 +1320,18 @@ except Exception as e:
           <pre class="mpy-output" id="unicode-wasm-out-v128"></pre>
         </div>
         <div class="compare-pane after">
-          <h4>v1.29 preview (06bcfd5b7)</h4>
+          <h4>v1.29.0 (released)</h4>
           <pre class="mpy-output" id="unicode-wasm-out-v129"></pre>
         </div>
       </div>
 
       <div class="callout warn" style="margin-top:20px;">
         <div class="callout-title">How this demo works</div>
-        This page's other live demos run on <a href="https://pyscript.net/" target="_blank">PyScript</a>,
-        which loads a single hosted MicroPython build from pyscript.net &mdash; fine for a released
-        version, but useless for comparing two versions at once, and pyscript.net won't have this
-        preview build until v1.29 actually ships. So this section self-hosts two separate
-        <a href="https://github.com/micropython/micropython/tree/master/ports/webassembly" target="_blank">webassembly-port</a>
-        builds (built with <a href="https://github.com/mattytrentini/mpbuild" target="_blank">mpbuild</a>,
-        no manual toolchain setup) and runs them side by side with plain JavaScript, bypassing PyScript
-        entirely for just this one comparison.
+        This comparison self-hosts two separate
+        <a href="https://github.com/micropython/micropython/tree/v1.29.0/ports/webassembly" target="_blank">webassembly-port</a>
+        builds and loads them with plain JavaScript rather than relying on a hosted interpreter's
+        current version. Each run creates fresh interpreters and executes your code locally in the
+        browser. The CAN animation is illustrative, not a Python interpreter or hardware test.
       </div>
     </div>
 
@@ -1325,7 +1345,7 @@ except Exception as e:
   <!-- ===== SECTION: USB NCM ===== -->
   <section class="section" id="usb-ncm">
     <div class="section-header">
-      <span class="section-badge new">Expected to Land</span>
+      <span class="section-badge new">New</span>
       <h2>USB Networking &mdash; NCM Network Driver</h2>
       <p class="section-desc">
         A new USB network driver that turns the board's existing USB connection into a real network
@@ -1338,11 +1358,11 @@ except Exception as e:
     </div>
 
     <div class="callout" style="margin-bottom:20px;">
-      <div class="callout-title">Not yet merged, but very likely to land</div>
-      <a href="https://github.com/micropython/micropython/pull/16459" target="_blank">PR #16459</a> is
-      still open as of this page's last update, but it's actively maintained and expected to make it into
-      v1.29. Unlike the rest of this page, treat this section as "should land" rather than "definitely
-      landed" until the release is tagged.
+      <div class="callout-title">Shipped in v1.29.0 &mdash; custom build required</div>
+      <a href="https://github.com/micropython/micropython/pull/16459" target="_blank">PR #16459</a>
+      adds <code>network.USBD_NCM</code>. It is disabled by default; enable
+      <code>MICROPY_PY_NETWORK_USBD_NCM</code> on a TinyUSB-capable port with lwIP.
+      See the <a href="https://github.com/micropython/micropython/blob/v1.29.0/docs/library/network.USBD_NCM.rst" target="_blank">tagged API documentation</a>.
     </div>
 
     <div class="port-matrix">
@@ -1356,18 +1376,27 @@ except Exception as e:
         <span>build: enable NCM</span>
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
       </div>
-      <pre><span class="cmt"># rp2, e.g. RPI_PICO2_W</span>
+      <pre><span class="cmt"># rp2, e.g. RPI_PICO2_W; after fetching the port's submodules</span>
 make -j -C ports/rp2 BOARD=RPI_PICO2_W \
     MICROPY_PY_LWIP=<span class="num">1</span> \
-    CFLAGS_EXTRA=<span class="str">"-DMICROPY_PY_NETWORK_NCM=1"</span></pre>
+    CFLAGS_EXTRA=<span class="str">"-DMICROPY_PY_NETWORK_USBD_NCM=1"</span></pre>
     </div>
 
     <p style="font-size:14px; color:var(--text-secondary); margin-top:16px;">
-      Disabled by default &mdash; opt in with <code style="background:var(--bg-tertiary); padding:2px 6px; border-radius:3px; font-size:13px;">MICROPY_PY_NETWORK_NCM=1</code>
+      Disabled by default &mdash; opt in with <code style="background:var(--bg-tertiary); padding:2px 6px; border-radius:3px; font-size:13px;">MICROPY_PY_NETWORK_USBD_NCM=1</code>
       at build time. Once enabled, plugging the board in gives the host a normal network interface, so
       existing servers and services (HTTP, MQTT, WebREPL) work over the same USB cable used for the
       REPL.
     </p>
+    <div class="code-block">
+    <div class="code-header"><span>USB network interface (NCM-enabled firmware)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+    <pre>import network
+
+nic = network.USBD_NCM()
+nic.active(True)
+print("USB host connected:", nic.isconnected())
+print(nic.ipconfig("addr4"))</pre>
+    </div>
   </section>
 
   <!-- ===== SECTION: MEM_BACKUP ===== -->
@@ -1394,7 +1423,7 @@ make -j -C ports/rp2 BOARD=RPI_PICO2_W \
         <tr><th>Port</th><th>Backing storage</th><th>Size</th><th>Battery-backed</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">alif</td><td>Backup SRAM</td><td>4096 bytes</td><td class="yes">Yes</td></tr>
+        <tr><td class="mono">alif</td><td>Backup SRAM</td><td>4080 bytes</td><td class="yes">Yes</td></tr>
         <tr><td class="mono">esp32</td><td>RTC slow memory</td><td>2048 bytes</td><td class="no">No</td></tr>
         <tr><td class="mono">mimxrt</td><td>SNVS LPGPR registers</td><td>12&ndash;16 bytes</td><td class="yes">Yes</td></tr>
         <tr><td class="mono">nrf</td><td>POWER GPREGRET registers</td><td>1&ndash;2 bytes</td><td class="no">No</td></tr>
@@ -1406,27 +1435,27 @@ make -j -C ports/rp2 BOARD=RPI_PICO2_W \
 
     <div class="code-block" style="margin-top:20px;">
       <div class="code-header">
-        <span>boot_counter.py</span>
+        <span>discover_backup_memory.py</span>
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
       </div>
-      <pre><span class="kw">import</span> machine, uctypes
+      <pre><span class="kw">import</span> machine
 
-mem = machine.mem_backup()
-layout = {<span class="str">"boot_count"</span>: (<span class="num">0</span>, uctypes.UINT32)}
-regs = uctypes.struct(uctypes.addressof(mem), layout)
-
-regs.boot_count += <span class="num">1</span>
-<span class="bi">print</span>(<span class="str">"Boots since power-on:"</span>, regs.boot_count)
-<span class="cmt"># survives soft_reset() and deepsleep() on every port above;</span>
-<span class="cmt"># survives power-off too on alif, mimxrt, samd, stm32</span></pre>
+<span class="cmt"># Discover regions before choosing storage for your application.</span>
+<span class="kw">for</span> i, mem <span class="kw">in</span> enumerate(machine.mem_backup(-1)):
+    <span class="bi">print</span>(i, <span class="str">"elements:"</span>, len(mem), <span class="str">"bytes per element:"</span>, mem.itemsize)
+    <span class="bi">print</span>(<span class="str">"total bytes:"</span>, len(mem) * mem.itemsize)
+<span class="cmt"># Element size is 1 or 4 bytes; persistence depends on the port.</span>
+<span class="cmt"># Check reserved registers before writing application data.</span></pre>
     </div>
 
     <div class="callout warn" style="margin-top:20px;">
-      <div class="callout-title">esp32 gotcha</div>
-      esp32 already had a separate, older <code style="font-size:12px;">RTC.memory()</code> API. It shares
-      the same underlying buffer as <code style="font-size:12px;">machine.mem_backup()</code> but tracks
-      its length independently &mdash; mixing the two in the same application can produce surprising
-      results. Pick one and stick with it.
+      <div class="callout-title">Persistence and reserved-register gotchas</div>
+      On esp32 and rp2, backup data survives soft resets, <code>machine.reset()</code> and deep-sleep
+      wake, but not power-off or power-on-style resets. Pressing EN/RESET on most ESP32 boards is a
+      power-on-style reset. Element alignment and region numbering vary by port, and some registers
+      are reserved by bootloaders or firmware. Consult the
+      <a href="https://github.com/micropython/micropython/blob/v1.29.0/docs/library/machine.rst" target="_blank">tagged documentation</a>
+      before choosing a region to write.
     </div>
   </section>
 
@@ -1484,7 +1513,7 @@ regs.boot_count += <span class="num">1</span>
 ble = bluetooth.BLE()
 ble.active(<span class="kw">True</span>)
 <span class="bi">print</span>(<span class="str">"BLE active on ESP32-H2:"</span>, ble.active())
-<span class="cmt"># no machine.WLAN() here -- this chip doesn't have Wi-Fi</span></pre>
+<span class="cmt"># no network.WLAN here -- this chip doesn't have Wi-Fi</span></pre>
     </div>
   </section>
 
@@ -1492,14 +1521,15 @@ ble.active(<span class="kw">True</span>)
   <section class="section" id="highlights">
     <div class="section-header">
       <h2>Highlights</h2>
-      <p class="section-desc">Other notable improvements already merged into the milestone.</p>
+      <p class="section-desc">Other notable improvements shipped in v1.29.0.</p>
     </div>
 
     <div class="highlights-grid">
       <div class="highlight-card">
         <span class="hl-icon">&#128267;</span>
         <h3>machine.wake_pins</h3>
-        <p>New cross-port API returning which pin(s) triggered a deep-sleep wake-up, when multiple wake pins are configured.</p>
+        <p>On esp32, returns a tuple of GPIO pin numbers that triggered wake-up from deep sleep.</p>
+        <div class="hl-ports"><span class="hl-port-tag">esp32</span></div>
         <a class="hl-pr-link" href="https://github.com/micropython/micropython/pull/17542" target="_blank">PR #17542</a>
       </div>
 
@@ -1538,7 +1568,8 @@ ble.active(<span class="kw">True</span>)
       <div class="highlight-card">
         <span class="hl-icon">&#128274;</span>
         <h3>TLS PSK Support</h3>
-        <p>Pre-shared-key authentication added to the <code style="font-size:12px;">ssl</code> module, for use cases that don't want full certificate-based TLS.</p>
+        <p>Pre-shared-key authentication is added to <code>ssl.SSLContext</code>.
+        PEM certificate parsing is also enabled on all ports using mbedTLS.</p>
         <div class="hl-ports"><span class="hl-port-tag">extmod</span><span class="hl-port-tag">esp32</span></div>
         <a class="hl-pr-link" href="https://github.com/micropython/micropython/pull/17074" target="_blank">PR #17074</a>
       </div>
@@ -1585,8 +1616,36 @@ ble.active(<span class="kw">True</span>)
       <div class="highlight-card">
         <span class="hl-icon">&#129513;</span>
         <h3>c_module() Manifest Function</h3>
-        <p>User C modules no longer need to live inside one flat <code style="font-size:12px;">USER_C_MODULES</code> directory &mdash; declare them directly in manifest.py, wherever they live.</p>
+        <p>Declare native extensions alongside frozen Python modules in <code>manifest.py</code>:
+        <code>c_module("/path/to/micropython-ulab/code")</code>. This is intended to replace
+        <code>USER_C_MODULES</code>, though both currently work together.</p>
         <a class="hl-pr-link" href="https://github.com/micropython/micropython/pull/18229" target="_blank">PR #18229</a>
+      </div>
+
+      <div class="highlight-card">
+        <h3>Typed constants and native modules</h3>
+        <p>The parser recognises annotated constants such as <code>_X: int = const(123)</code>.
+        Native <code>.mpy</code> builds can use Clang, and <code>mpy_ld.py</code> automatically
+        links <code>memset</code>, <code>memmove</code> and <code>memcpy</code>.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>Architecture support</h3>
+        <p>LoongArch64 is supported and tested in CI. The RISC-V inline assembler adds Zcmp
+        opcodes and improves register allocation.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>More hardware APIs</h3>
+        <p>alif gains <code>machine.WDT</code> and a timeout for <code>machine.lightsleep()</code>.
+        samd gains <code>adc.read_timed()</code> and <code>dac.write_timed()</code>.
+        stm32 adds <code>TimerChannel.pulse_width_us()</code>/<code>pulse_width_ns()</code>,
+        <code>machine.SDCard</code> and WWDG support.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>Tools and networking</h3>
+        <p>mpremote adds a Codeberg alias and incremental ROMFS preparation for large partitions.
+        nrf updates to nrfx 3.14.0, modernises <code>Pin.irq</code> and adds I2C timeouts.
+        Networking-enabled rp2 builds enable PPP. The unix socket class gains <code>sendall()</code>,
+        and zephyr updates to 4.4.0 with user C modules and continuous I2C transactions.</p>
       </div>
 
       <div class="highlight-card security">
@@ -1599,7 +1658,7 @@ ble.active(<span class="kw">True</span>)
       <div class="highlight-card">
         <span class="hl-icon">&#128190;</span>
         <h3>Block Device errno Returns</h3>
-        <p>Python-level block-device read/write now returns an integer errno instead of a bool, fixing real SD-card failure handling on PYBV11 and ESP32-P4.</p>
+        <p>On esp32 and stm32, <code>machine.SDCard.readblocks()</code> and <code>writeblocks()</code> now return 0 for success and a negative integer for failure, replacing the old boolean result. See the migration guide below.</p>
         <a class="hl-pr-link" href="https://github.com/micropython/micropython/pull/16223" target="_blank">PR #16223</a>
       </div>
 
@@ -1613,18 +1672,58 @@ ble.active(<span class="kw">True</span>)
       <div class="highlight-card">
         <span class="hl-icon">&#128230;</span>
         <h3>Dependency Bumps</h3>
-        <p>TinyUSB updated to 0.21.0 and CMSIS to v6.3.0 (now vendored as proper submodules across alif, mimxrt, nrf, renesas-ra, samd and stm32).</p>
+        <p>TinyUSB updates to 0.21.0, LittleFS to 2.11.3, and CMSIS to 6.3.0 on mimxrt, nrf, psoc-edge, samd and stm32. ESP32 moves to ESP-IDF 5.5.2.</p>
         <a class="hl-pr-link" href="https://github.com/micropython/micropython/pull/19359" target="_blank">PR #19359</a>
         <a class="hl-pr-link" href="https://github.com/micropython/micropython/pull/19104" target="_blank" style="margin-left:8px;">PR #19104</a>
       </div>
     </div>
   </section>
 
+  <section class="section" id="breaking">
+    <div class="section-header">
+      <span class="section-badge improved">Before You Upgrade</span>
+      <h2>Migration Guide</h2>
+      <p class="section-desc">Changes that may require updates to application code or custom builds.</p>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <h3>Encoding names are validated</h3>
+        <p><code>str.encode()</code>, <code>bytes.decode()</code> and corresponding constructors accept only
+        <code>utf-8</code>, <code>utf8</code> and <code>ascii</code>. Unsupported spellings such as
+        <code>UTF8</code> and <code>latin-1</code> now raise <code>LookupError</code>, rather than silently
+        using UTF-8. Change callers to a supported encoding; this does not add Latin-1 conversion.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>SDCard success is now zero</h3>
+        <p>On esp32 and stm32, <code>machine.SDCard.readblocks()</code> and <code>writeblocks()</code>
+        return <code>0</code> on success and a negative integer on failure, rather than
+        <code>True</code> on success. Replace boolean-success checks with <code>result == 0</code>;
+        the old truthiness test reverses the meaning.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>nrf platform name</h3>
+        <p>All nrf boards now report <code>sys.platform == "nrf"</code>. Update comparisons against
+        old board-specific values such as <code>nrf51-DK</code> or <code>nrf52</code>.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>Custom builds and low-level code</h3>
+        <p>The unix port removes <code>MICROPY_FORCE_32BIT</code>; use the documented x86 cross-compilation
+        target instead. PowerPC support moves into the qemu port. On Cortex-M33/M55 STM32 boards,
+        <code>stm</code> peripheral constants drop <code>_S</code>/<code>_NS</code> suffixes (use
+        <code>stm.RTC</code>, for example). The STM32 C helper <code>rng_get()</code> is replaced by
+        <code>mp_hal_get_hw_random_u32()</code>.</p>
+      </div>
+    </div>
+    <p class="section-source">Source:
+      <a href="https://github.com/micropython/micropython/releases/tag/v1.29.0" target="_blank">Official breaking changes and port build notes</a>
+    </p>
+  </section>
+
   <!-- ===== SECTION: NEW BOARDS ===== -->
   <section class="section" id="boards">
     <div class="section-header">
       <h2>New Boards</h2>
-      <p class="section-desc">8 new board definitions across 2 ports &mdash; confirmed from closed milestone items only.</p>
+      <p class="section-desc">13 new board definitions across 4 ports in the final release.</p>
     </div>
 
     <div class="board-gallery">
@@ -1646,6 +1745,21 @@ ble.active(<span class="kw">True</span>)
           <span class="board-chip newport">KIT_PSE84_AI</span>
         </div>
       </div>
+      <div class="board-port-group">
+        <h4>rp2 (2 boards)</h4>
+        <div class="board-list">
+          <span class="board-chip">SOLDERED_NULA_MAX_RP2350</span>
+          <span class="board-chip">ADAFRUIT_FEATHER_RP2350</span>
+        </div>
+      </div>
+      <div class="board-port-group">
+        <h4>stm32 (3 boards)</h4>
+        <div class="board-list">
+          <span class="board-chip">STM32H747I_DISCO</span>
+          <span class="board-chip">WEACTSTUDIO_MINI_STM32H723</span>
+          <span class="board-chip">GARATRONIC_PYMATE_CORE8ADI8DOSC</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1653,17 +1767,17 @@ ble.active(<span class="kw">True</span>)
   <section class="section" id="numbers">
     <div class="section-header">
       <h2>By the Numbers</h2>
-      <p class="section-desc">Based on the 56 closed milestone items only &mdash; final numbers will shift slightly once the release is tagged.</p>
+      <p class="section-desc">Final figures from the official v1.29.0 release notes.</p>
     </div>
 
     <div class="numbers-grid">
       <div class="number-card">
-        <span class="big-number counter" data-target="32">0</span>
-        <span class="number-label">Contributors</span>
-        <div class="number-caveat">preliminary &mdash; milestone PR authors only</div>
+        <span class="big-number counter" data-target="75">0</span>
+        <span class="number-label">Core contributors acknowledged</span>
+        <div class="number-caveat">75 names in the release acknowledgements; micropython-lib contributors are listed separately upstream.</div>
       </div>
       <div class="number-card">
-        <span class="big-number counter" data-target="8">0</span>
+        <span class="big-number counter" data-target="13">0</span>
         <span class="number-label">New Boards</span>
       </div>
       <div class="number-card">
@@ -1673,16 +1787,37 @@ ble.active(<span class="kw">True</span>)
       </div>
     </div>
 
-    <p style="font-size:13px; color:var(--text-muted); text-align:center;">
-      Code-size deltas aren't available yet &mdash; there's no tagged v1.29 build to diff against v1.28.
-      We'll add a chart once the release build lands.
+    <h3>Firmware Size Changes</h3>
+    <p style="font-size:14px; color:var(--text-secondary); margin:12px 0;">
+      Published text-section deltas from v1.28.0 to v1.29.0 for selected builds.
+      These are compiled firmware sizes, not Python heap or application RAM usage.
+    </p>
+    <table class="spec-table">
+      <thead><tr><th>Port / build</th><th>Change (bytes)</th><th>Change (%)</th></tr></thead>
+      <tbody>
+        <tr><td>bare-arm</td><td>+20</td><td>+0.04%</td></tr>
+        <tr><td>minimal x86</td><td>+92</td><td>+0.05%</td></tr>
+        <tr><td>unix x64 (standard)</td><td>+13,673</td><td>+1.62%</td></tr>
+        <tr><td>alif (ALIF_ENSEMBLE)</td><td>+9,696</td><td>+1.23%</td></tr>
+        <tr><td>esp32 (ESP32_GENERIC)</td><td>+28,328</td><td>+1.62%</td></tr>
+        <tr><td>mimxrt (TEENSY40)</td><td>+8,120</td><td>+2.11%</td></tr>
+        <tr><td>renesas-ra (EK_RA6M2)</td><td>+932</td><td>+0.15%</td></tr>
+        <tr><td>nrf (PCA10040)</td><td>+7,072</td><td>+3.72%</td></tr>
+        <tr><td>rp2 (RPI_PICO)</td><td>+5,136</td><td>+1.50%</td></tr>
+        <tr><td>rp2 (RPI_PICO2_W)</td><td>+30,416</td><td>+3.33%</td></tr>
+        <tr><td>samd (ADAFRUIT_ITSYBITSY_M4_EXPRESS)</td><td>+3,112</td><td>+1.13%</td></tr>
+        <tr><td>stm32 (PYBV10)</td><td>+2,200</td><td>+0.55%</td></tr>
+      </tbody>
+    </table>
+    <p class="section-source">Source:
+      <a href="https://github.com/micropython/micropython/releases/tag/v1.29.0" target="_blank">Official firmware-size measurements</a>
     </p>
   </section>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="footer-links">
-      <a href="https://github.com/micropython/micropython/milestone/13" target="_blank">v1.29.0 Milestone on GitHub</a>
+      <a href="https://github.com/micropython/micropython/releases/tag/v1.29.0" target="_blank">v1.29.0 Release Notes</a>
       <a href="https://micropython.org/download/" target="_blank">Download Firmware</a>
       <a href="https://docs.micropython.org/" target="_blank">Documentation</a>
       <a href="https://github.com/micropython/micropython" target="_blank">Source Code</a>
@@ -1694,19 +1829,26 @@ ble.active(<span class="kw">True</span>)
       <strong>OpenMV</strong>, and <strong>Planet Innovation</strong>.
     </div>
 
-    <button class="contributors-toggle" onclick="toggleContributors()">Show all 32 contributors</button>
+    <button class="contributors-toggle" onclick="toggleContributors()">Show all 75 contributors</button>
     <div class="contributors-list" id="contributors-list">
-      Alessandro Gatti, Amirreza Hamzavi, Andrew Leech, Angus Gratton, Carl Pottle, Damien George,
-      Daniël van de Giessen, Dryw Wade, Engineer_Will, Fin Maaß, Francesco Pace, Ihor Nehrutsa,
-      jaenrig-ifx, Jeff Epler, jetpax, Jim Mussared, Jon Nordby, Jos Verlinde, Keenan Johnson,
-      Matt Trentini, Meir Armon, Nicko van Someren, Owen Carter, Pavel Revak, pgaufillet,
-      Philip Howard, rafal-kw, Robert Hammelrath, Stepan Ch, stratakis, Vlad Gabriel Maglasu, will-v-pi.
+      Alessandro Gatti, Amirreza Hamzavi, Andrew Leech, Andrii Anoshyn, Angus Gratton, Anson Mansfield,
+      Antonio Galea, Calin Faja, Carl Pottle, Charalampos Stratakis, Chris Mason, Cristian Dinca,
+      Damien George, Dan Halbert, Daniël van de Giessen, David (Pololu), Denis Dowling, Dryw Wade,
+      Duncan Lowther, EngineerWill, Fin Maaß, Finn Glas, Francesco Pace, Frédéric Pierson, Harris,
+      Howard Lovatt, Hugo Frisk, iabdalkader, Ihor Nehrutsa, Jacob Peck, jaenrig-ifx, Jeff Epler,
+      Jeongseop Lim, jetpax, Jim Lipsey, Jim Mussared, Joel Stanley, Jon Nordby, Jos Verlinde,
+      Josip Šimun Kuči, Julia Vassiliki, Keenan Johnson, Kwabena W. Agyeman, Luca Burelli,
+      MarcelloTheArcane, massimosala, Matt Trentini, Meir Armon, Mikhail Zakharov, Mo Nazemi, Mrpli,
+      Ned Konz, Nicko van Someren, npt-1707, o-murphy, Owen, Pavel Revak, Phil Howard, phuzzyday,
+      Pierre Gaufillet, radiofan, Rafal, Rafal Wadowski, Rick Sorensen, rmouro_QCOM, robert-hh,
+      Roman Zeyde, Sandor Attila Gerendi, Tomasz Cwik, Vdragon, vlad.maglasu, Weixie Cui,
+      William Vinnicombe, Yanfeng Liu, Yuuki NAGAO.
     </div>
 
     <p style="margin-top:32px; font-size:12px; color:var(--text-muted);">
       MicroPython is an Open Source project &bull; MIT License<br>
-      Page last updated August 6, 2026, from milestone 13 (56 closed / 22 open items) &mdash;
-      check back after release for final figures.
+      Based on MicroPython v1.29.0, released August 24, 2026.<br>
+      <a href="/releases/">Explore other releases</a>
     </p>
   </footer>
 
@@ -1862,13 +2004,13 @@ function toggleContributors() {
   const list = document.getElementById('contributors-list');
   const btn = list.previousElementSibling;
   list.classList.toggle('open');
-  btn.textContent = list.classList.contains('open') ? 'Hide contributors' : 'Show all 32 contributors';
+  btn.textContent = list.classList.contains('open') ? 'Hide contributors' : 'Show all 75 contributors';
 }
 </script>
 
 <!-- ===== Live WASM dual-interpreter demo (Unicode section) ===== -->
 <!-- Bypasses PyScript deliberately: this needs two independent, self-built MicroPython
-     interpreters (v1.28.0 and a pinned v1.29 preview commit) running side by side, which
+     interpreters (v1.28.0 and v1.29.0) running side by side, which
      PyScript's single-hosted-interpreter model doesn't support. See ports/webassembly/README.md
      in the MicroPython repo for the loadMicroPython() API this uses.
 
